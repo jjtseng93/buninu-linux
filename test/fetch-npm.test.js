@@ -23,7 +23,7 @@ const url = `http://127.0.0.1:${server.port}/archive`;
 
 test("five exact registry pins share an architecture-independent cache", () => {
   expect(npmPackages.map(({ name, version }) => `${name}@${version}`)).toEqual([
-    "buninu-browser@0.12.0", "buninu-land@0.4.1", "@drxiaozhi/casty@1.6.7",
+    "buninu-browser@0.12.4", "buninu-land@0.4.1", "@drxiaozhi/casty@1.6.9",
     "@drxiaozhi/jspulse@0.2.3", "@drxiaozhi/jspinyin@0.2.0",
   ]);
   expect(basename(npmDownloadsDir)).toBe("npm");
