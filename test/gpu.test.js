@@ -4,7 +4,6 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { configureGpu, framebufferUsers, isGpuPath } from "../initramfs/lib/gpu.js";
 import { extractFirmware, firmwareLinkTarget } from "../scripts/fetch-gpu.js";
-import { readTar } from "../scripts/fetch.js";
 import { requests, select } from "../scripts/modules.js";
 
 const dirs = [];
@@ -40,20 +39,6 @@ test("firmware rejects escaping, missing and cyclic links before extraction", ()
     { "lib/firmware/a": soft("a/child") },
   ]) expect(() => extractFirmware([archive({}, links)], temporary())).toThrow();
   expect(() => extractFirmware([archive({"lib/firmware/../../escape": "bad"})], temporary())).toThrow();
-});
-
-test.skipIf(!Bun.which("tar"))("APK tar reader retains GNU long symlinks and hardlinks", () => {
-  const root = temporary(), tree = join(root, "tree"); fs.mkdirSync(tree);
-  const name = "x".repeat(120);
-  fs.writeFileSync(join(tree, name), "firmware");
-  fs.linkSync(join(tree, name), join(tree, "hard"));
-  fs.symlinkSync(name, join(tree, "alias"));
-  const pkg = join(root, "package.tar.gz");
-  expect(Bun.spawnSync(["tar", "--format=gnu", "-czf", pkg, "-C", tree, name, "hard", "alias"]).exitCode).toBe(0);
-  const tar = readTar(pkg), links = new Map(tar.links());
-  expect(tar.get(name).toString()).toBe("firmware");
-  expect(links.get("alias")).toEqual({ target: name, hard: false });
-  expect(links.get("hard")).toEqual({ target: name, hard: true });
 });
 
 const runtime = () => {

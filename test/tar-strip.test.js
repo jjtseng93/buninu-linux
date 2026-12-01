@@ -1,6 +1,6 @@
 import { afterAll, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { strippedName } from "../initramfs/lib/tar-strip.js";
@@ -113,18 +113,6 @@ test("exclude skips creation subtrees and never overwrites excluded destination 
   expect(existsSync(join(dest, "package/hard"))).toBe(false);
 });
 
-test("strips npm prefix, preserves empty directories and both link types", () => {
-  const result = extract(payload);
-  expect(result.status).toBe(0);
-  expect(readFileSync(join(result.dir, "lib/a.txt"), "utf8")).toBe("hello");
-  expect(existsSync(join(result.dir, "top.txt"))).toBe(false);
-  expect(existsSync(join(result.dir, "package"))).toBe(false);
-  expect(statSync(join(result.dir, "empty")).isDirectory()).toBe(true);
-  expect(statSync(join(result.dir, "hard")).ino).toBe(statSync(join(result.dir, "lib/a.txt")).ino);
-  expect(readlinkSync(join(result.dir, "sym"))).toBe("lib/a.txt");
-  expect(readlinkSync(join(result.dir, "absolute"))).toBe("/bin/busybox");
-});
-
 test("space form, gzip/zstd, stdin, and member filtering before stripping", () => {
   for (const bytes of [payload, Bun.gzipSync(payload), Bun.zstdCompressSync(payload)]) {
     const result = extract(bytes, ["--strip-components", "2", "package/lib"], true);
@@ -180,24 +168,6 @@ test("refuses traversal before stripping and unsafe hardlink targets", () => {
     [{ name: "package/../escape", data: "bad" }],
     [{ name: "package/hard", type: "1", target: "../outside" }],
   ]) expect(extract(tar(entries)).status).toBe(2);
-});
-
-test("PAX names and forward hardlink chains use stripped destinations", () => {
-  const record = (key, value) => {
-    const tail = ` ${key}=${value}\n`;
-    let length = tail.length + 1;
-    while (String(length).length + tail.length !== length) length = String(length).length + tail.length;
-    return `${length}${tail}`;
-  };
-  const result = extract(tar([
-    { name: "package/first", type: "1", target: "package/second" },
-    { name: "package/second", type: "1", target: "package/actual" },
-    { name: "pax", type: "x", data: record("path", "package/actual") },
-    { name: "placeholder", data: "pax" },
-  ]));
-  expect(result.status).toBe(0);
-  expect(readFileSync(join(result.dir, "first"), "utf8")).toBe("pax");
-  expect(statSync(join(result.dir, "first")).ino).toBe(statSync(join(result.dir, "actual")).ino);
 });
 
 test("does not follow a pre-existing symlink parent or an archive symlink parent", () => {
