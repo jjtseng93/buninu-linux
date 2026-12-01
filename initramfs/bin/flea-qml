@@ -1,0 +1,12 @@
+#!/bin/bun
+import { browserArguments, main, selectFrontend } from "../usr/lib/node_modules/flea-qml/index.js";
+
+const args = process.argv.slice(2);
+if (["-h", "--help", "-V", "--version", "--readme", "--dump-config", "--dump-config-raw"].includes(args[0])) {
+  process.exitCode = await main(args);
+} else {
+  // Like buninu-land, the system launcher defaults to Casty. Explicit frontends take precedence.
+  const selection = selectFrontend(args, true);
+  process.argv.splice(2, args.length, ...browserArguments(selection));
+  await import("./buninu-browser");
+}

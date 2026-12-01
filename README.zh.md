@@ -860,6 +860,7 @@ umount /mnt/data
 | `buninu-linux-help` | 顯示 `/usr/share/doc/buninu-linux/README.md` 中的本份 buninu-linux README | `buninu-linux-help` |
 | `buninu-browser` | 早期實驗性的 JavaScript／WASM 瀏覽器，搭配內附 casty 終端前端；尚不能取代通用瀏覽器 | `buninu-browser --help` |
 | `buninu-land` | 實驗性的軟體渲染 Wayland 合成器，搭配內附 casty 終端前端 | `buninu-land --help` |
+| `flea-qml` | 圖形檔案管理器，預設使用 Casty，可用 `--wayland` 切換前端 | `flea-qml --help` |
 | `jspulse` | 相容 PulseAudio 的音效伺服器與 ALSA 混音控制；在 Buninu Linux 使用 `--alsa` | `jspulse --help` |
 | `jspinyin` | 透過系統 jsmdcui 以 TUI 模式開啟的中文拼音輸入面板；不是全系統輸入法 | — |
 | `mount` | `mount(2)`，支援類型偵測、`-o` 解析、`LABEL=`／`UUID=`、bind／move／remount，並載入所需檔案系統及磁碟模組 | `mount --help` → `/usr/share/doc/buninu-linux/mount.md` |
@@ -1402,7 +1403,7 @@ index.js                  entry point: -f / -b / -r / --arch / --docker / --expo
 Dockerfile                Debian-based oven/bun:1.4.5 plus the shell build toolchain
 fetch-alpine.sh           [fetch]  kernel, EFI stub, musl, network/input/display modules
 fetch-bun.sh              [fetch]  Bun, libstdc++, libgcc
-fetch-npm.sh              [fetch]  pinned browser, land, casty, jspulse and jspinyin tarballs (download only)
+fetch-npm.sh              [fetch]  pinned browser, land, casty, flea-qml, jspulse and jspinyin tarballs (download only)
 build-uki.sh              [build]  UKI; calls scripts/pack-initramfs.sh
 build-image.sh            [build]  GPT disk image; shared with the hello-world EFI
 run-qemu.sh               [run]    QEMU q35 (x86_64) or virt (aarch64), KVM/HVF/TCG
@@ -1997,9 +1998,9 @@ Buninu Linux 自有作品——建置腳本、`hello/hello.c`、
 各自維持原有條款，平台
 授權文字位於 [`LICENSES/`](LICENSES/)。
 
-建置也會下載五個以 SHA-256 鎖定的 npm 發行版，並於
+建置也會下載六個以 SHA-256 鎖定的 npm 發行版，並於
 `/usr/lib/node_modules` 重新散布：`buninu-browser`、`buninu-land`、
-`@drxiaozhi/casty`、`@drxiaozhi/jspulse` 及
+`@drxiaozhi/casty`、`flea-qml`、`@drxiaozhi/jspulse` 及
 `@drxiaozhi/jspinyin`。其授權與聲明檔案保留在套件目錄中。精確下載 URL 與雜湊見
 [`scripts/npm-packages.md`](scripts/npm-packages.md)；
 版本、上游來源及安裝後的聲明／原始碼位置記錄於
@@ -2022,6 +2023,7 @@ jspulse 與瀏覽器內附的 wasmpeg／FFmpeg
 | buninu-land | 自有程式碼採 MIT；內附元件保留各自授權與聲明 | npm 下載 → 映像 |
 | wasmpeg／FFmpeg（`@wasmpeg/cpu` 1.0.1，內附於 buninu-browser） | LGPL-2.1-or-later，另附元件聲明；保留原始碼封存檔與重建文件 | 瀏覽器套件 → 映像 |
 | `@drxiaozhi/casty` | MIT | npm 下載 → 映像 |
+| `flea-qml` | MIT；隨附元件另含 ISC、Apache-2.0 和 CC0-1.0 等授權 | npm 下載 → 映像 |
 | `@drxiaozhi/jspulse` | LGPL-2.1-or-later，另附元件聲明 | npm 下載 → 映像 |
 | `@drxiaozhi/jspinyin` | MIT；hanzipinyin 素材採 Unlicense | npm 下載 → 映像 |
 | CanvasKit 0.41.1（`initramfs/lib/canvaskit/`，編譯成 WebAssembly 的 Skia） | BSD-3-Clause（`LICENSES/BSD-3-Clause-Skia.txt`） | 已提交 |

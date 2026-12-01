@@ -860,6 +860,7 @@ umount /mnt/data
 | `buninu-linux-help` | render this buninu-linux README from `/usr/share/doc/buninu-linux/README.md` | `buninu-linux-help` |
 | `buninu-browser` | early-stage, experimental JavaScript/WASM browser with the bundled casty terminal frontend; not yet a general-purpose browser replacement | `buninu-browser --help` |
 | `buninu-land` | experimental software-rendered Wayland compositor with the bundled casty terminal frontend | `buninu-land --help` |
+| `flea-qml` | Graphical file manager using Casty by default, with an optional `--wayland` frontend | `flea-qml --help` |
 | `jspulse` | PulseAudio-compatible audio server and ALSA mixer controls; use `--alsa` on Buninu Linux | `jspulse --help` |
 | `jspinyin` | Chinese pinyin input panel, opened with the system jsmdcui in TUI mode; not a system-wide input method | — |
 | `mount` | `mount(2)` with type detection, `-o` parsing, `LABEL=`/`UUID=`, bind/move/remount; loads required filesystem and disk modules | `mount --help` → `/usr/share/doc/buninu-linux/mount.md` |
@@ -1402,7 +1403,7 @@ index.js                  entry point: -f / -b / -r / --arch / --docker / --expo
 Dockerfile                Debian-based oven/bun:1.4.5 plus the shell build toolchain
 fetch-alpine.sh           [fetch]  kernel, EFI stub, musl, network/input/display modules
 fetch-bun.sh              [fetch]  Bun, libstdc++, libgcc
-fetch-npm.sh              [fetch]  pinned browser, land, casty, jspulse and jspinyin tarballs (download only)
+fetch-npm.sh              [fetch]  pinned browser, land, casty, flea-qml, jspulse and jspinyin tarballs (download only)
 build-uki.sh              [build]  UKI; calls scripts/pack-initramfs.sh
 build-image.sh            [build]  GPT disk image; shared with the hello-world EFI
 run-qemu.sh               [run]    QEMU q35 (x86_64) or virt (aarch64), KVM/HVF/TCG
@@ -1997,9 +1998,9 @@ architecture under `native/<arch>/lib/`, and the built image redistributes
 several more. Each stays
 under its own terms, with platform license texts in [`LICENSES/`](LICENSES/).
 
-The build also fetches five SHA-256-pinned npm releases and redistributes
+The build also fetches six SHA-256-pinned npm releases and redistributes
 them under `/usr/lib/node_modules`: `buninu-browser`, `buninu-land`, `@drxiaozhi/casty`,
-`@drxiaozhi/jspulse` and `@drxiaozhi/jspinyin`. Their license and notice files
+`flea-qml`, `@drxiaozhi/jspulse` and `@drxiaozhi/jspinyin`. Their license and notice files
 remain inside their package directories. Exact download URLs and hashes are
 in [`scripts/npm-packages.md`](scripts/npm-packages.md); versions, upstream
 sources and installed notice/source locations are recorded in
@@ -2022,6 +2023,7 @@ when redistributing the image.
 | buninu-land | MIT for its own code; bundled components retain their own licenses and notices | npm download → image |
 | wasmpeg / FFmpeg (`@wasmpeg/cpu` 1.0.1, bundled in buninu-browser) | LGPL-2.1-or-later, plus component notices; source archive and rebuild documentation retained | browser package → image |
 | `@drxiaozhi/casty` | MIT | npm download → image |
+| `flea-qml` | MIT, with bundled components also under terms including ISC, Apache-2.0 and CC0-1.0 | npm download → image |
 | `@drxiaozhi/jspulse` | LGPL-2.1-or-later, plus component notices | npm download → image |
 | `@drxiaozhi/jspinyin` | MIT; hanzipinyin material under the Unlicense | npm download → image |
 | CanvasKit 0.41.1 (`initramfs/lib/canvaskit/`, Skia compiled to WebAssembly) | BSD-3-Clause (`LICENSES/BSD-3-Clause-Skia.txt`) | committed |
