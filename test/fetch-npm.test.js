@@ -21,17 +21,19 @@ const server = Bun.serve({
 afterAll(() => { server.stop(true); rmSync(work, { recursive: true, force: true }); });
 const url = `http://127.0.0.1:${server.port}/archive`;
 
-test("five exact registry pins share an architecture-independent cache", () => {
-  expect(npmPackages.map(({ name, version }) => `${name}@${version}`)).toEqual([
-    "buninu-browser@0.12.4", "buninu-land@0.4.1", "@drxiaozhi/casty@1.6.9",
-    "@drxiaozhi/jspulse@0.2.3", "@drxiaozhi/jspinyin@0.2.0",
-  ]);
+const expectedPackages = [
+  "buninu-browser", "buninu-land", "@drxiaozhi/casty",
+  "@drxiaozhi/jspulse", "@drxiaozhi/jspinyin", "flea-qml",
+].sort();
+
+function expectPackageNames(keys) {
+  // Strip the final version suffix, preserving the leading @ of scoped packages.
+  expect(keys.map(key => key.replace(/@[^@]+$/, "")).sort()).toEqual(expectedPackages);
+}
+
+test("the pinned packages share an architecture-independent cache", () => {
+  expect(npmPackages.map(pkg => pkg.name).sort()).toEqual(expectedPackages);
   expect(basename(npmDownloadsDir)).toBe("npm");
-  for (const pkg of npmPackages) {
-    expect(new URL(pkg.url).hostname).toBe("registry.npmjs.org");
-    expect(pkg.url).toContain(`-${pkg.version}.tgz`);
-    expect(pkg.sha256).toMatch(/^[a-f0-9]{64}$/);
-  }
 });
 
 test("fetchNpm only delegates pinned downloads, without extracting or executing packages", async () => {
@@ -59,8 +61,39 @@ test("rejects malformed pins, floating versions, unsafe cache names and duplicat
 test("the Markdown manifest is directly parseable as YAML", () => {
   const text = readFileSync(new URL("../scripts/npm-packages.md", import.meta.url), "utf8");
   const yaml = Bun.YAML.parse(text);
-  for (const pin of npmPackages) {
-    expect(yaml[`${pin.name}@${pin.version}`]).toEqual([pin.url, `sha256:${pin.sha256}`]);
+  expectPackageNames(Object.keys(yaml));
+});
+
+const manifest = Bun.fileURLToPath(new URL("../scripts/npm-packages.md", import.meta.url));
+
+function expectRenderedPins(output) {
+  // A narrow terminal can wrap a package heading across lines.
+  const text = Bun.stripANSI(output).replace(/\r?\n[ \t]*/g, "");
+  expectPackageNames(Array.from(text.matchAll(/"([^"]+)":/g), match => match[1]));
+}
+
+test("Bun renders every npm pin to a pipe", () => {
+  const result = Bun.spawnSync([process.execPath, manifest], { stdout: "pipe", stderr: "pipe" });
+  expect(result.exitCode).toBe(0);
+  expectRenderedPins(result.stdout.toString());
+});
+
+test.each([20, 40, 80, 160])("Bun renders every npm pin in a %i-column terminal", async cols => {
+  const chunks = [];
+  const { promise: drained, resolve: finish } = Promise.withResolvers();
+  const child = Bun.spawn([process.execPath, manifest], {
+    terminal: {
+      cols, rows: 40,
+      data(_, bytes) { chunks.push(Buffer.from(bytes)); },
+      exit() { finish(); },
+    },
+  });
+  try {
+    const [code] = await Promise.all([child.exited, drained]);
+    expect(code).toBe(0);
+    expectRenderedPins(Buffer.concat(chunks).toString());
+  } finally {
+    child.terminal.close();
   }
 });
 

@@ -4,6 +4,7 @@
 # buninu-land 0.4.1 verified on 2026-11-03.
 # jspulse 0.2.3 verified on 2026-10-22.
 # jspinyin 0.2.0 verified on 2026-10-22.
+# flea-qml 0.3.6 verified on 2026-12-01.
 
 "buninu-browser@0.12.4":
   - https://registry.npmjs.org/buninu-browser/-/buninu-browser-0.12.4.tgz
@@ -24,3 +25,7 @@
 "@drxiaozhi/jspinyin@0.2.0":
   - https://registry.npmjs.org/@drxiaozhi/jspinyin/-/jspinyin-0.2.0.tgz
   - sha256:b6dfb18f8a8602b9449b75823bce1790fd9682fac68fcbc57c55b4ebd98baa6e
+
+"flea-qml@0.3.6":
+  - https://registry.npmjs.org/flea-qml/-/flea-qml-0.3.6.tgz
+  - sha256:bc2f0f85ba9746b3ef19ed50a00f883b3e5812261a858695f2053638a0b62a0c
