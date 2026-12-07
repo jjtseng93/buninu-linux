@@ -2,6 +2,10 @@
 
 All notable user-visible changes to bunmsh are documented here.
 
+## [0.4.7] - 2026-12-07
+
+- Add default aliases `ll` (`ls -l`), `la` (`ls -a`), and `cls` (`clear`).
+
 ## [0.4.6] - 2026-11-23
 
 - Fix mv a ./b on Windows

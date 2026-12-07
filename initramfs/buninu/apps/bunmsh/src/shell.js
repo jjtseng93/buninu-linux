@@ -65,6 +65,9 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 const DEFAULT_ALIASES = {
   ls: ["ls", "--color=auto"],
+  ll: ["ls", "-l"],
+  la: ["ls", "-a"],
+  cls: ["clear"],
   grep: ["grep", "--color=auto"],
   diff: ["diff", "--color"],
 };

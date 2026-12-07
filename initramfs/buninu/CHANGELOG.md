@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.6 - 2026-12-07
+
+- Start remote sessions in the bundled bunmsh by default on all platforms.
+  An explicit `--shell` or `--terminal` takes precedence over the shell
+  configured in `package.json`, which in turn takes precedence over the default.
+- Sync bunmsh to 0.4.7, adding the default aliases `ll` (`ls -l`),
+  `la` (`ls -a`) and `cls` (`clear`).
+- Sync jsgotty to 1.4.3 for partial Windows ARM64 support. On Windows ARM64
+  with Bun 1.3.14 or later, jsgotty uses Bun's built-in terminal backend.
+  An interactive remote bunmsh session was verified on LiberNT ARM64.
+- Add `jasm.js`, a pure-JavaScript x64/AArch64 assembler for the Windows EXE
+  launchers:
+  * `refresh-code.js` now uses it instead of Clang, so editing the launcher
+    assembly no longer needs a compiler. `--check` reports a stale `code.js`.
+  * Usable on its own: `bun jasm.js -o out.exe x64.S` writes a launcher, and
+    `.json`, `.js` and `.bin` outputs are also available.
+  * Matches Clang's integrated assembler byte for byte on `x64.S`, `arm64.S`
+    and new instruction corpora, including relocations and jump relaxation.
+
 ## 0.7.5 - 2026-11-24
 
 - Fix standard-stream inheritance in the Windows x64 and ARM64 EXE launchers:

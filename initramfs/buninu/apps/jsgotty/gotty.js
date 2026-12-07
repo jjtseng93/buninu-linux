@@ -1651,7 +1651,7 @@ function createPtyBackend(options) {
     if (globalThis.Bun?.semver?.satisfies?.(
         globalThis.Bun?.version, ">=1.3.14"
       )) {
-      const conptyDll = windowsConptyDllPath();
+      const conptyDll = process.arch === "arm64" ? null : windowsConptyDllPath();
       if (conptyDll) {
         return new (require("./windows-conpty.js"))(options, conptyDll);
       }

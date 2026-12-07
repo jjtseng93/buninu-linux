@@ -725,7 +725,8 @@ const configuredShell =
   null;
 const requestedShell =
   initArguments.shell ||
-  configuredShell;
+  configuredShell ||
+  (process.platform === "win32" ? "./bin/bunmsh.exe" : "./bin/bunmsh");
 
 if (!localMode && requestedShell) {
   const resolvedShell = await findCommand(requestedShell);
