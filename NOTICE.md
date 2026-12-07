@@ -17,7 +17,7 @@ carries its own third-party notices; see the last section.
 Alpine's CDN serves only the current pkgrel of each branch, so the package
 URLs below stop working once a build is superseded. The pinned aports commits identify the recipes, configurations and local
 patches. The upstream source archives are separate build inputs. For the
-0.18.65 image and npm package, the [release assets](https://github.com/jjtseng93/buninu-linux/releases/tag/v0.18.65)
+0.18.67 image and npm package, the [release assets](https://github.com/jjtseng93/buninu-linux/releases/tag/v0.18.67)
 provide the Alpine sources and recipes, Bun and its pinned JavaScriptCore
 build sources, alongside SHA256SUMS. See SOURCES.md in the Alpine source archive.
 
@@ -387,7 +387,7 @@ its license text next to it inside the image.
 
 ## Buninu userspace
 
-`initramfs/buninu/` is the Buninu userspace (version 0.7.5, MIT; see
+`initramfs/buninu/` is the Buninu userspace (version 0.7.6, MIT; see
 `initramfs/buninu/LICENSE`), copied verbatim from
 https://github.com/jjtseng93/buninu and packed whole into the initramfs. It
 bundles third-party material that is documented next to the files that use
