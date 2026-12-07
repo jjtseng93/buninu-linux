@@ -159,83 +159,83 @@ the built image redistributes them.
 - License: GPL-2.0-only WITH Linux-syscall-note
 - See: `LICENSES/GPL-2.0.txt` and `LICENSES/Linux-syscall-note.txt`
 
-Linux 6.18.66 as packaged by Alpine Linux 3.24 from the `linux-lts` aport.
-The default build uses package `linux-virt`, version 6.18.66-r0.
-`--linux-lts` and `--real` use package `linux-lts`, version 6.18.66-r0.
+Linux 6.18.67 as packaged by Alpine Linux 3.24 from the `linux-lts` aport.
+The default build uses package `linux-virt`, version 6.18.67-r0.
+`--linux-lts` and `--real` use package `linux-lts`, version 6.18.67-r0.
 Each comes from the x86_64 or aarch64 repository to match `--arch`. All
 listed modules are the selected package's `.ko.gz` files decompressed without
 modification.
 
-- Upstream source: https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.66.tar.xz
+- Upstream source: https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.67.tar.xz
 - Alpine build recipe, configuration and patches,
-  pinned to the commit shipping 6.18.66-r0 (the same for both architectures):
-  https://gitlab.alpinelinux.org/alpine/aports/-/blob/cfa92ed927ba48d42ec1ce699f131ac98046e4ad/main/linux-lts/APKBUILD
+  pinned to the commit shipping 6.18.67-r0 (the same for both architectures):
+  https://gitlab.alpinelinux.org/alpine/aports/-/blob/1a7a86f11db6fd9f4e7f136ab5af4b2c78e98f2c/main/linux-lts/APKBUILD
 - Packages:
-  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-virt-6.18.66-r0.apk
-  SHA-256 `db0e5f5b808c54e45412ed54b198a3116af107f33f0790a710837e75336bfe41`
-  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-lts-6.18.66-r0.apk
-  SHA-256 `4c9352a508538efa44177489070253a04892cb6a5a15b7e926556ed22151b7e6`
-  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/linux-virt-6.18.66-r0.apk
-  SHA-256 `f611b27c9cc359419409febd3b7776bab726def96c5a881a41be214b546cc46e`
-  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/linux-lts-6.18.66-r0.apk
-  SHA-256 `0666154dcd335479e23a41842bb33ff02b5cc05d8cc7f54b27a36f7ebb70471a`
+  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-virt-6.18.67-r0.apk
+  SHA-256 `4b03cec8fcfaceab1f1fcae958e0d3b2502318554d2c44b990b012a834c9284f`
+  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-lts-6.18.67-r0.apk
+  SHA-256 `cbfee19153c1665b5aee122d8272789a9190137cda7f0163671a24f30fc83af7`
+  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/linux-virt-6.18.67-r0.apk
+  SHA-256 `868304f84c4a5d2203f9e4d0bbfebc0e1b6a0b9816f3e3e03b23483a173198b2`
+  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/linux-lts-6.18.67-r0.apk
+  SHA-256 `67e730967ce1e6cec5ebd831b869c155f3aeac2f90ca5f8446212de887ddf6d1`
 
 SHA-256 of files in the default x86_64 `linux-virt` image:
 
 ```text
-kernel/x86_64/vmlinuz-virt   04e2d225fdda3a038485197df63e668c2d44adcd1cb596eece1d305ed4f1ec30
-failover.ko                  4c9e6edad1be9bc65f9d60fa6240d61d5f49bbc60a8988c61e23b0525997bf1d
-net_failover.ko              5f2c9306da3debd391752d0c04e4f2a75c65f734a1fc8246663fd41fcf4c924d
-virtio_net.ko                b204499941967b8c302f23cb654c857c596167fef4aa84c616e03b5da74ac937
+kernel/x86_64/vmlinuz-virt   dc5c0f45ce03b1bf7c9613c56705c815b306b269fbc7f6713ca0ccfa416cd478
+failover.ko                  7e4f45b51fcea06506fa82b9696a1b18315e3cf8aced722ccf0e62bae2b3f317
+net_failover.ko              061d5ddcc5b26d00e4adeb2a6149ba7825eda0853fa593e33decc7369f89f637
+virtio_net.ko                46d9f4fe8a063c3b41dacb20a808a352074ce9f74370000fff7f0eb092460ee8
 ```
 
 SHA-256 of files in an x86_64 `--linux-lts` image:
 
 ```text
-kernel/x86_64/vmlinuz-lts   badd7271c1f5c58723aa9ef79ff6d4ff442fef51a30c5b1acd7a98a8bc9a0396
-failover.ko                 ca1b0840ae1d5c76d812d72e336ac960e060e5f5de4fa06afce74c90725e6008
-net_failover.ko             5c9cb82d70e46650406fbae98de9359b7de3c4f2ae14d3194cff896b56cd82b5
-virtio_net.ko               09b5977403fc3f5fffed2f6609fc6ddc0315d84e22f822afda38e7891865a3af
-virtio_ring.ko              ad3528fb9f1d8d569cbce37f5079fc4d1933c3561225c5e23d48ac0d993efa47
-virtio.ko                   77352d09f61318a905bbdf806ca8b83731eb251f81ec8ed376efa883e72e7499
-virtio_pci_legacy_dev.ko    f342fba5999a63a6ea365c1cd616dc3b1de8d1f1b9ada0154360654b4027bf73
-virtio_pci_modern_dev.ko    14cc94ce752f74b8e33f627275949cff7d12477987b9ed513984021bdccfefe9
-virtio_pci.ko               2b12e2b84b17692a8d06d1a129294c96e2bb23f89d32ab1dc6ffe98e7dfe4617
+kernel/x86_64/vmlinuz-lts   f55e0647a6f0bb15a9d1c78fd4f19c21b82950be8733ab25b6c1ff134b3f4f86
+failover.ko                 89a0fc10337f1e57bfaec333d8376926016265ba9485971be041b0c2c4f701e0
+net_failover.ko             0ae57cc7aea15fb43a1a9756e49bad9401bf9d8d448129c24ebe32e04fac082d
+virtio_net.ko               205c39d9a8f928044a72477b45fa5c813af0dd1a3172d1fc177e7e9521aa341e
+virtio_ring.ko              261dfa6665cbe053134ae04f4c2b2da84220b5df1f038c07acb4b0cf5891beb2
+virtio.ko                   df8c62dacc1f46bc3f938c0c37590125cf0f4c7a4e2f8a2cfedcd4241d438be6
+virtio_pci_legacy_dev.ko    2c52fcd4c999b0d50a316afb9ab0dcd5ccf56bd865933eb240e1b9d40b36c879
+virtio_pci_modern_dev.ko    63b31a154ec01f8fea9dec87987a1b9bf5f5dba84f20b2260e49442e55709514
+virtio_pci.ko               5ce06b500ff56cf89db7a73ea935b3bbef75c20e9f4fe590b431ff6865a6eefd
 ```
 
 `--real` additionally includes the following modules from that same
 x86_64 `linux-lts` package for physical xHCI controllers and USB HID keyboards:
 
 ```text
-usb-common.ko               cef25c5854115f5d9662e1666dabf191c1f7e9ec9e8f2f0e0a7314d4eb6e6d7a
-usbcore.ko                  3bb6ce70ff767c592736e28ef5fe05485463ece70ef0e4df2fd3f2439ce0e450
-xhci-hcd.ko                 99ff1ac01c155bce905729b0c6bf4b6dd2b76cd7553aa8eabdc3b7cd3c4670bd
-xhci-pci.ko                 a51fde2d60de8dda9e989f0cfd2ff4ea110ed5e0b3b4f598d4a4896fe1a4ba40
-xhci-pci-renesas.ko         3aa3bbf9f25b129fc037276699f12a238da1111e5c5787319828fbd2cafdba6d
-hid.ko                      ee401df908558121fc80398a9cdbfe3026904b8061b3cd4f07ae4d6e62ede62e
-hid-generic.ko              30760e7d255709af2744f7dfa2fd6eb4fe9ef1c4b6fe2f548c05bdd9c390aef6
-usbhid.ko                   aca003674a254741612dabf9b8ec969e59ac49301687afbe2496add8f46562d3
+usb-common.ko               f2ff5f7e8801f5cb4c98924a66ef0763665328cb1fa2e7d2a5f04e0fcb8c2dbb
+usbcore.ko                  6cc02e4718db92dc57e3299d1fc33e755aa6ce4adb85a727d80fa9832e076454
+xhci-hcd.ko                 7f5c76cb8cfe0b9f127e860c0d81875ff468e2256fc86454bc874b49b3048b0e
+xhci-pci.ko                 342f199398f39a0967e7265016681813a5165fb2cb72f3f26f8261c02b37970f
+xhci-pci-renesas.ko         d4ed4d2fe696ffa075230193f813bd050b0697a289c52cefa20ad4a803a74616
+hid.ko                      3592e1f7c74a33d173b0d24672704a180ede15b013f75429434537009c3520b2
+hid-generic.ko              0c7dfc279f385276c3a01a3e05309bc55883dc37b22111bf57f330461443ab92
+usbhid.ko                   ed1f23f3603cf99e7d2bca84071211d54975012c191c5be14a303d28bcbd1447
 ```
 
 SHA-256 of files in the default aarch64 `linux-virt` image:
 
 ```text
-kernel/aarch64/vmlinuz-virt  c15d7e6f3921ab5e24dd4d7494d42bb35391e640bd2435b25fcd3510425762ee
-failover.ko                  0cae1af46da76ec9e90d5907e547ff12bd388d34854250c3c3cd9f8bef3f5043
-net_failover.ko              04d398c62f9f3cd471637c2d47b9f11cb93c19ad031c344b0b62638242a3170d
-virtio_net.ko                3124d3db6fd0bb7a1957433c1b1e6cc0c8686de880452233c1e2e93a88cbc478
+kernel/aarch64/vmlinuz-virt  7e6567efc1406892fcd559e35eae9ef9d3fd5c169a8a72c1b274aa74f4a9461f
+failover.ko                  46787421189a076bc24d0e3ccda3e767eed3a2e0afe0f17f9c8e4e0fa813d982
+net_failover.ko              4e4e2a7ec5fa5012c31dc179e6b11b36ab06f354d621a68a129c597346a028a7
+virtio_net.ko                ecee70e67b3001ae49e5fa134416a2469b301c14bc97cb95390a6dd31821f7ce
 ```
 
 SHA-256 of files in an aarch64 `--linux-lts` image:
 
 ```text
-kernel/aarch64/vmlinuz-lts  8b9e5f7bce4a995eda15165d04b7635fa930122781e7263dcf01affd2f4d4465
-failover.ko                 537c879b4d46aa84d7347785b9f172200b070a282165acc3c95a84f7aad50ded
-net_failover.ko             b4c020a19a4d01a653d4ea684ba2d0425a91200018dd330e1a1b3172b1b2cf89
-virtio_net.ko               305a247ab34b9f6fa33bfed327734452852d02a60a62b5f9bec6be9210b2e434
-virtio_pci_legacy_dev.ko    7f36e5f4a84c2c52818edc3e210bec367abf5e158cd4134f4cefee16f627969f
-virtio_pci_modern_dev.ko    2dfd0f115c5070cd6fc3e4ddb52e5c7c0e5942a7cfe90184641af0403b5a3a8a
-virtio_pci.ko               67eda0f01f47f768e79b78460d003cdbb44d270e0f2e533e8e2b5400feb67495
+kernel/aarch64/vmlinuz-lts  8d7086e40558005576535c9c9a45980b743a76a82b63ced5f885e1262717da3d
+failover.ko                 3d07c2727431238b24e716921f37cf46252007fdcd938877571bad6b2d7913bb
+net_failover.ko             d5b07cdf3a02b032161ce427d967d04b2918692d4e87a47f4ebbed08dfafbef3
+virtio_net.ko               82da11eba7ad5e027cbea8789bf347ef2e1e9a80c6a3ee8c8a21bb96ea899ecd
+virtio_pci_legacy_dev.ko    569c9a298c7dd27c9b18e77f3880dfc121c3214e02f30c7f6a84c44d92518908
+virtio_pci_modern_dev.ko    e5dcdba6afbde5b983d8c192e14c1bcf748af14a5fea90136ac5cce72893c5a5
+virtio_pci.ko               3e3b36a8424f02365ca57b318da87b5491d268de24c0ca4d6189130e2a098f84
 ```
 
 ### linuxx64.efi.stub and linuxaa64.efi.stub

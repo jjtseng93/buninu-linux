@@ -44,7 +44,7 @@ fi
 alpine_mirror=${ALPINE_MIRROR:-https://dl-cdn.alpinelinux.org/alpine}
 alpine_base="$alpine_mirror/v3.24/main/$arch"
 
-kernel_version=6.18.66
+kernel_version=6.18.67
 kernel_release="$kernel_version-0-$linux_flavor"
 linux_package="linux-$linux_flavor-$kernel_version-r0.apk"
 musl_package=musl-1.2.6-r3.apk
@@ -63,8 +63,8 @@ musl_libc="libc.musl-$arch.so.1"
 
 case $arch in
     x86_64)
-        linux_virt_sha256=db0e5f5b808c54e45412ed54b198a3116af107f33f0790a710837e75336bfe41
-        linux_lts_sha256=4c9352a508538efa44177489070253a04892cb6a5a15b7e926556ed22151b7e6
+        linux_virt_sha256=4b03cec8fcfaceab1f1fcae958e0d3b2502318554d2c44b990b012a834c9284f
+        linux_lts_sha256=cbfee19153c1665b5aee122d8272789a9190137cda7f0163671a24f30fc83af7
         musl_sha256=e142255d0fa397f14318996bc10378093dcc069dc3dd1b6818c8f28a789c21da
         stub_sha256=8e64a5a3afee5f930e6e6716be726dc6d405530ac7f8fa5be6251dae68671ec9
         libstdcpp_sha256=14c987b556f5385a5db18376e788c75f37d85321b8dc1920d926ea7daac1d6f6
@@ -82,8 +82,8 @@ case $arch in
         serial_major=4
         ;;
     aarch64)
-        linux_virt_sha256=f611b27c9cc359419409febd3b7776bab726def96c5a881a41be214b546cc46e
-        linux_lts_sha256=0666154dcd335479e23a41842bb33ff02b5cc05d8cc7f54b27a36f7ebb70471a
+        linux_virt_sha256=868304f84c4a5d2203f9e4d0bbfebc0e1b6a0b9816f3e3e03b23483a173198b2
+        linux_lts_sha256=67e730967ce1e6cec5ebd831b869c155f3aeac2f90ca5f8446212de887ddf6d1
         musl_sha256=2e17864102278d9049c3a56f1bceed9e8cf287065617e579325123443daed8a5
         stub_sha256=a1823d2d7082db555d528f82c1809f276c818aeb5b40f198f4565f104e055c38
         libstdcpp_sha256=2302e766d4e4926038ec166ecb85837ee884576115236ddb565e3a5fca4a11d7
