@@ -906,7 +906,13 @@ bionic；`BUNINU_LIBC` 仍可明確覆寫選擇。執行
 `buninu-browser` 仍在早期階段。網站可能顯示
 不正確、無法載入或播放媒體，尚不能取代通用瀏覽器。請在
 `bunterm`（或其他支援 Kitty 圖形的終端）內執行。
-瀏覽器與 casty 已內附，這些命令不會從 npm 安裝它們。
+映像內附 buninu-browser 0.12.16 與 casty。以下命令直接使用
+[鎖定版本的套件](scripts/npm-packages.md)，不會從 npm 安裝。
+
+預設情況下，Cookie 和 Web Storage 只存放在記憶體。若要在重開瀏覽器後
+保留持久性 Cookie、localStorage、IndexedDB 和 Cache Storage，可執行
+`env BUNINU_PERSISTENT=1 buninu-browser buninu.org`。設定檔可能包含未加密的
+登入資料。若要在系統重開機後保留資料，請將設定檔放在持久性檔案系統。
 
 ```sh
 # 開啟 Buninu 網站（需要網路）

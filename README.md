@@ -906,7 +906,14 @@ system ping. See `ping --help` for permission requirements and supported flags.
 `buninu-browser` is still in an early stage. Websites may render incorrectly
 or fail to load or play media; it is not yet a general-purpose browser
 replacement. Run it inside `bunterm` (or another Kitty-graphics terminal).
-The browser and casty are bundled; these commands do not install them from npm.
+The image bundles buninu-browser 0.12.16 and casty. The commands below use
+the [pinned packages](scripts/npm-packages.md) without installing from npm.
+
+By default, cookies and Web Storage stay in memory. To keep persistent
+cookies, localStorage, IndexedDB and Cache Storage between browser launches,
+run `env BUNINU_PERSISTENT=1 buninu-browser buninu.org`. The profile can
+contain unencrypted login data. To keep it across reboots, store it on a
+persistent filesystem.
 
 ```sh
 # Open the Buninu website (requires network access)
