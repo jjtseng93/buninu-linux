@@ -159,22 +159,25 @@ the built image redistributes them.
 - License: GPL-2.0-only WITH Linux-syscall-note
 - See: `LICENSES/GPL-2.0.txt` and `LICENSES/Linux-syscall-note.txt`
 
-Linux 6.18.68 as packaged by Alpine Linux 3.24 from the `linux-lts` aport.
-The default build uses package `linux-virt`, version 6.18.68-r0.
-`--linux-lts` and `--real` use package `linux-lts`, version 6.18.68-r0.
-Each comes from the x86_64 or aarch64 repository to match `--arch`. All
-listed modules are the selected package's `.ko.gz` files decompressed without
-modification.
+Alpine Linux 3.24 builds both kernels from the `linux-lts` aport. The default
+build uses `linux-virt`, and `--linux-lts` and `--real` use `linux-lts`.
+The listed modules are the selected package's `.ko.gz` files decompressed
+without modification.
 
-- Upstream source: https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.68.tar.xz
-- Alpine build recipe, configuration and patches,
-  pinned to the commit shipping 6.18.68-r0 (the same for both architectures):
+Upstream sources and Alpine build recipes, configurations and patches:
+
+- x86_64, 6.18.69-r0
+  https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.69.tar.xz
+  https://gitlab.alpinelinux.org/alpine/aports/-/blob/203021ddb18762484c487ffa921fb39acc4a17c0/main/linux-lts/APKBUILD
+- aarch64, 6.18.68-r0
+  https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.68.tar.xz
   https://gitlab.alpinelinux.org/alpine/aports/-/blob/7a743fa4d6c109024cf7238a82de6cdea06783ac/main/linux-lts/APKBUILD
+
 - Packages:
-  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-virt-6.18.68-r0.apk
-  SHA-256 `56f14abc0bc3f3c04596e2728dc4a5492c99baae835c88d2c21fe83f205eae37`
-  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-lts-6.18.68-r0.apk
-  SHA-256 `313d5c22137a74258b03e0bac3e29f30f3ca4c6fc374cd415a71144c2c8e13ed`
+  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-virt-6.18.69-r0.apk
+  SHA-256 `d86623ae7c4842ace9cdb5ca2a161d3617a18da59d848377387f00e22652dffd`
+  https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/linux-lts-6.18.69-r0.apk
+  SHA-256 `180455f90dba38d3147016e69abefc413fd243c584d1d68c1b877e1fc8c720bf`
   https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/linux-virt-6.18.68-r0.apk
   SHA-256 `07b0c1b74776c15cd8d0c69338e866de864003afef14a431a239c59ef0a0ce8a`
   https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/linux-lts-6.18.68-r0.apk
@@ -183,38 +186,38 @@ modification.
 SHA-256 of files in the default x86_64 `linux-virt` image:
 
 ```text
-kernel/x86_64/vmlinuz-virt   cd4037d0caa2f554e21e75fbe7faee151cfb38a47262eee9a9f8fbb426700395
-failover.ko                  aa1006d6d1dc0d81046af6ed08d8464cf11ddb168e604d9e9f292d9e5b34b431
-net_failover.ko              9e8d732e46e99bb5018a7de1436e1e76ae5ab1bd5becf7aafdfedaeca4021ac6
-virtio_net.ko                c12d7b4bf767da81cbd4c73029edfa85babcd023fdcca0e8512b21dba6b167c2
+kernel/x86_64/vmlinuz-virt   7beeb51e72f571a692db9c0a547a035608feb16ec57f9372618be934a6db0787
+failover.ko                  20af149ef81dd851b3dfa43340aae46fe2770cb48251df3b7f8e93474821aa73
+net_failover.ko              5484fd5e39619dd2d526e8cffa1f170d525a8c76b54a697413327a864b0c732c
+virtio_net.ko                dd4dee94fc0b2d61ef0cf161d34a1c2f6e580bb8aa1d1f2df251daf3c5c96c48
 ```
 
 SHA-256 of files in an x86_64 `--linux-lts` image:
 
 ```text
-kernel/x86_64/vmlinuz-lts   9a6a4244e10ad966b8cb5c5ee54e15361aaa376f5866aebca0da9961e8e7ef4a
-failover.ko                 8eb19719d055e856d9367698085aaf1cdc9c59ac6b8d5fa686b9b92921df0ac7
-net_failover.ko             890d3504d84b9148bde8eda398a36ee7e49c1398fe05bc7f3e2b302110386f04
-virtio_net.ko               a862e9fd710cbddd5a5cbe4da5f0cf13ae01d82c1e815b54258b56985a9da78b
-virtio_ring.ko              7e26961dc97c54e8c7c6ff849429712718a5a54b7746a62df300f07c09242046
-virtio.ko                   caa20f6dd9769a77198c17fd3ba64088d4f4c2df4661ab547af239588cc81cb9
-virtio_pci_legacy_dev.ko    42dc1b69d55076378bafe00cce71e4bab71eaf09628bcf56f9ab542e62568ffa
-virtio_pci_modern_dev.ko    b2aa701c8ac150d98977cdcab1587e1089c7616115c2008b371533460a22f541
-virtio_pci.ko               a180956a8c2bbe2e40ffe01b5d103ccf530508a6b3bd3f3f121dbb83f298cd1f
+kernel/x86_64/vmlinuz-lts   67ed335fe1001fbd9d51df3f805c533417bb2bb9c0baa8cee29597841fc9875d
+failover.ko                 fa878b2041a2b39e1334ac95004a283d97818136b85123ceb1c616c698b34eac
+net_failover.ko             e40a672c79309c48af78076723d93d1f3f28091f000b51f7f758de06294f116d
+virtio_net.ko               680b6caaa8697edd9d044f5b709fbc2d8a7799267b0d5956bb014ca2221c3dd9
+virtio_ring.ko              784c1f760eaf555974d5cf12031de84c945b2a75935b2e08bd3be3fdeb34af50
+virtio.ko                   2b47fd371ec46063ca1846d5d939d61042950cdcc0857743d58e3fd660b40d18
+virtio_pci_legacy_dev.ko    d65e5b885d797bf1f77b6a9ed452aa5620356c78c899ea03633f5445b8f7591b
+virtio_pci_modern_dev.ko    44f4cd27aab0cac88c9ea6f6825e8d588af815ec7449fc0eed0b00129217183c
+virtio_pci.ko               3fee7a22be88b4b7f7c6ecb169b61bcf468807897028281625ab972dabf43d87
 ```
 
 `--real` additionally includes the following modules from that same
 x86_64 `linux-lts` package for physical xHCI controllers and USB HID keyboards:
 
 ```text
-usb-common.ko               0763fb997d9d1dcb2e0b782a35bb11be13d0e69171eda6ff796a6880c7af00b1
-usbcore.ko                  77d0838ae60194b0b6151146e836773552fb8012fa7adb52f7409ccd75d4326a
-xhci-hcd.ko                 f723099ca16bc2d397f7667bff6bbe74dcd9a4e68725effd77845af496753a27
-xhci-pci.ko                 52be38db71db6b7f89aa844e1687de1ef08151b1fb46af56937e2c07609975be
-xhci-pci-renesas.ko         d0838544fa666152e4fd704fc140cac78e7a98256d1cb2f9e56f845c41686edf
-hid.ko                      4a612383d156baeca717101e2024e1bf384c093816580f8038360f68b3f15e14
-hid-generic.ko              d22ef72b8d9ba9b461ca877ce702482a86c0c73e4ce1c06fc5e053b0dfca651c
-usbhid.ko                   1172fa702cde860e3099ef875944fa82bf6139a3e70164738e2768a3b6cabd38
+usb-common.ko               6cf07752a0afe9dffcc447ba3f9782ed3adfcc94e77dee7b0a2e16821c908d5b
+usbcore.ko                  e75441d19c21ffe9fba66b346736f87b1764c3b014e5e4a4ddec49ad3ddb5849
+xhci-hcd.ko                 9a20702dbfc7a1f31aa39e0e4fa765bbe479258df2f472f9e043a1ace9d19c11
+xhci-pci.ko                 f87f49b3531981ccceab4b4e475062d4255acf71f0b8d45e1017a8c486297578
+xhci-pci-renesas.ko         207c71782ddde61cc6eedd91065eee67727beb88c55cc83bb9920520857e0f08
+hid.ko                      211d192a0e3ce2f3dd1d4e405069e9b060ad2f77302462c5eb4afff11d14d33d
+hid-generic.ko              9688c72757ba81333103e970271bcd8467ecb2960b1b758d687a345e69bdd80b
+usbhid.ko                   8dc86a0d0c7a3b64af5794ca2fee9db9d202dab028f1281fd414b2e5530e88f0
 ```
 
 SHA-256 of files in the default aarch64 `linux-virt` image:
