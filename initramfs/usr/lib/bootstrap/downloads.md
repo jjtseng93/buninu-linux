@@ -1,18 +1,18 @@
 # YAML: [immutable download URL, SHA-256]
 # npm SHA-256 verified against registry SHA-512 integrity.
-# Bun 1.4.5 pins match scripts/arch.js.
+# Bun 1.5.0 pins match scripts/arch.js.
 
 "buninu-linux@0.18.64":
   - https://registry.npmjs.org/buninu-linux/-/buninu-linux-0.18.64.tgz
   - sha256:723541d6dedca5a5b3aa29e6fde95be4aaa30bf41b306059d953dd949711ff98
 
-"bun-linux-aarch64-musl@1.4.5":
-  - https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip
-  - sha256:d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c
+"bun-linux-aarch64-musl@1.5.0":
+  - https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-musl.zip
+  - sha256:b5f0ded586b0df8b01e6ed6747c7e34fe3deed2f3e2a5600c5c43172b2af2d43
 
-"bun-linux-x64-musl-baseline@1.4.5":
-  - https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip
-  - sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6
+"bun-linux-x64-musl-baseline@1.5.0":
+  - https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-baseline.zip
+  - sha256:a68553da0160d45be95d8eca6d4a34320877edf6e5b81286d69080cd956bfa74
 
 # Stages 5–12: fetched on demand, never bundled in the npm package.
 

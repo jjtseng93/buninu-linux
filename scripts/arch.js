@@ -25,7 +25,7 @@ const pins = {
     libgccSha256: "393dcd32629f06d7d85409c272d142d0c082772d10b87ef55ee82f47de3be637",
     // Bun ships one x64 musl build; -baseline is an alias (NOTICE.md).
     bunBuild: "bun-linux-x64-musl-baseline",
-    bunSha256: "96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6",
+    bunSha256: "a68553da0160d45be95d8eca6d4a34320877edf6e5b81286d69080cd956bfa74",
     efiStub: "linuxx64.efi.stub",
     efiBootName: "BOOTX64.EFI",
     // COM1 on q35 and on PCs.
@@ -41,7 +41,7 @@ const pins = {
     libstdcppSha256: "2302e766d4e4926038ec166ecb85837ee884576115236ddb565e3a5fca4a11d7",
     libgccSha256: "369aaa6e9d099a737bad6dd3e6c2fe7bb1547ca26d22b94ee0411228f709b403",
     bunBuild: "bun-linux-aarch64-musl",
-    bunSha256: "d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c",
+    bunSha256: "b5f0ded586b0df8b01e6ed6747c7e34fe3deed2f3e2a5600c5c43172b2af2d43",
     efiStub: "linuxaa64.efi.stub",
     efiBootName: "BOOTAA64.EFI",
     // The PL011 UART of QEMU's virt machine.
@@ -72,7 +72,7 @@ export const config = ({
   const alpineBase = `${mirror}/v3.24/main/${arch}`;
   const kernelVersion = pin.kernelVersion;
   const kernelRelease = `${kernelVersion}-0-${flavor}`;
-  const bunVersion = "1.4.5";
+  const bunVersion = "1.5.0";
   const downloadsDir = join(rootDir, "downloads", arch);
   const kernelDir = join(rootDir, "kernel", arch);
   const nativeDir = join(rootDir, "native", arch);

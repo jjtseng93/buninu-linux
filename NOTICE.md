@@ -271,28 +271,28 @@ kernel/aarch64/linuxaa64.efi.stub  939a1511162f26ef331b0b6754308b8393c79c94e5b95
 ### bun
 
 - License: MIT, with bundled components under their own licenses
-- See: `LICENSES/Bun-LICENSE.md` (Bun's `LICENSE.md` at tag `bun-v1.4.5`,
+- See: `LICENSES/Bun-LICENSE.md` (Bun's `LICENSE.md` at tag `bun-v1.5.0`,
   which lists the licenses of everything statically linked into the binary,
   including JavaScriptCore)
 
-Bun 1.4.5, the official `linux-x64-musl-baseline` release binary for
+Bun 1.5.0, the official `linux-x64-musl-baseline` release binary for
 x86_64 and `linux-aarch64-musl` for aarch64. For this release the `-baseline`
 and plain `linux-x64-musl` archives contain the same `bun` executable; Bun
 ships one x64 build and keeps the `-baseline` name as an alias.
 
-- Upstream source: https://github.com/oven-sh/bun/tree/bun-v1.4.5
+- Upstream source: https://github.com/oven-sh/bun/tree/bun-v1.5.0
 - Release archives:
-  https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip
-  SHA-256 `96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6`
-  https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-aarch64-musl.zip
-  SHA-256 `d655765d3a0c0fdf707e27c7aa1a4f2c84f1bbc1f759db7e6e3d3c5be414396c`
+  https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-baseline.zip
+  SHA-256 `a68553da0160d45be95d8eca6d4a34320877edf6e5b81286d69080cd956bfa74`
+  https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-aarch64-musl.zip
+  SHA-256 `b5f0ded586b0df8b01e6ed6747c7e34fe3deed2f3e2a5600c5c43172b2af2d43`
   (both as listed in the release's `SHASUMS256.txt`)
 
 SHA-256 of the shipped files:
 
 ```text
-native/x86_64/bin/bun    cf5d285ddbe256785a5121a3c113191a6b577504976374c7cfd5aedca609b720
-native/aarch64/bin/bun   9c48986093073afec8b76a3e285303598dd2462f52748aecb65e4d94866e1ea3
+native/x86_64/bin/bun    f3566d9efae4ec00f41bf7d827fb062b160d25ae25200d47ecd5ec0beaabb916
+native/aarch64/bin/bun   1dc3c5941a14e7a514f065742c0af6f33e18081c9530f11ddbc3d8446544863f
 ```
 
 ## npm applications fetched and redistributed in the image
