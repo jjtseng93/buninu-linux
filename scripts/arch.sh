@@ -44,6 +44,9 @@ fi
 alpine_mirror=${ALPINE_MIRROR:-https://dl-cdn.alpinelinux.org/alpine}
 alpine_base="$alpine_mirror/v3.24/main/$arch"
 
+kernel_version=6.18.69
+kernel_release="$kernel_version-0-$linux_flavor"
+linux_package="linux-$linux_flavor-$kernel_version-r0.apk"
 musl_package=musl-1.2.6-r3.apk
 stub_package=systemd-efistub-260.2-r0.apk
 libstdcpp_package=libstdc++-15.2.0-r5.apk
@@ -54,12 +57,12 @@ downloads_dir="downloads/$arch"
 kernel_dir="kernel/$arch"
 kernel_image="$kernel_dir/vmlinuz-$linux_flavor"
 native_dir="native/$arch"
+modules_root="$native_dir/lib/modules/$kernel_release"
 musl_loader="ld-musl-$arch.so.1"
 musl_libc="libc.musl-$arch.so.1"
 
 case $arch in
     x86_64)
-        kernel_version=6.18.69
         linux_virt_sha256=d86623ae7c4842ace9cdb5ca2a161d3617a18da59d848377387f00e22652dffd
         linux_lts_sha256=180455f90dba38d3147016e69abefc413fd243c584d1d68c1b877e1fc8c720bf
         musl_sha256=e142255d0fa397f14318996bc10378093dcc069dc3dd1b6818c8f28a789c21da
@@ -79,9 +82,8 @@ case $arch in
         serial_major=4
         ;;
     aarch64)
-        kernel_version=6.18.68
-        linux_virt_sha256=07b0c1b74776c15cd8d0c69338e866de864003afef14a431a239c59ef0a0ce8a
-        linux_lts_sha256=65c8c71fbe13a45de99e97cbafe46db3fe6daf1909561b032d692353f6ff8a58
+        linux_virt_sha256=3f6a4b6b7c00ec1ea803321fbbe41cca5745107b59f2d3c637fc9fbdadc6d9c8
+        linux_lts_sha256=994127c5ae514dc7ebc3c816f116ff116035f76b0de3478512a19c88c6a1fc0a
         musl_sha256=2e17864102278d9049c3a56f1bceed9e8cf287065617e579325123443daed8a5
         stub_sha256=a1823d2d7082db555d528f82c1809f276c818aeb5b40f198f4565f104e055c38
         libstdcpp_sha256=2302e766d4e4926038ec166ecb85837ee884576115236ddb565e3a5fca4a11d7
@@ -100,10 +102,6 @@ case $arch in
         serial_major=204
         ;;
 esac
-
-kernel_release="$kernel_version-0-$linux_flavor"
-linux_package="linux-$linux_flavor-$kernel_version-r0.apk"
-modules_root="$native_dir/lib/modules/$kernel_release"
 
 if [ "$linux_flavor" = lts ]; then
     linux_sha256=$linux_lts_sha256
