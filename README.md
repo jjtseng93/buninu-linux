@@ -906,7 +906,7 @@ system ping. See `ping --help` for permission requirements and supported flags.
 `buninu-browser` is still in an early stage. Websites may render incorrectly
 or fail to load or play media; it is not yet a general-purpose browser
 replacement. Run it inside `bunterm` (or another Kitty-graphics terminal).
-The image bundles buninu-browser 0.12.17 and casty. The commands below use
+The image bundles buninu-browser 0.13.0 and casty. The commands below use
 the [pinned packages](scripts/npm-packages.md) without installing from npm.
 
 By default, cookies and Web Storage stay in memory. To keep persistent
