@@ -1,15 +1,15 @@
 # npm packages
 # SHA-256 pins verified against registry SHA-512 integrity.
-# buninu-browser 0.13.0 verified on 2026-12-23.
+# buninu-browser 0.13.1 verified on 2026-12-24.
 # casty 1.6.9 verified on 2026-12-01.
 # buninu-land 0.4.1 verified on 2026-11-03.
 # jspulse 0.2.3 verified on 2026-10-22.
 # jspinyin 0.2.0 verified on 2026-10-22.
 # flea-qml 0.3.6 verified on 2026-12-01.
 
-"buninu-browser@0.13.0":
-  - https://registry.npmjs.org/buninu-browser/-/buninu-browser-0.13.0.tgz
-  - sha256:b46bee539cd58f6bef718298de96b080d0de43e8c6193b35c845d062f524760f
+"buninu-browser@0.13.1":
+  - https://registry.npmjs.org/buninu-browser/-/buninu-browser-0.13.1.tgz
+  - sha256:f839bc392274211bd20a30d32007f7bb5a89a8af5167eb8a9da140a38409e330
 
 "buninu-land@0.4.1":
   - https://registry.npmjs.org/buninu-land/-/buninu-land-0.4.1.tgz

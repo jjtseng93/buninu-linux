@@ -906,7 +906,7 @@ bionic；`BUNINU_LIBC` 仍可明確覆寫選擇。執行
 `buninu-browser` 仍在早期階段。網站可能顯示
 不正確、無法載入或播放媒體，尚不能取代通用瀏覽器。請在
 `bunterm`（或其他支援 Kitty 圖形的終端）內執行。
-映像內附 buninu-browser 0.13.0 與 casty。以下命令直接使用
+映像內附 buninu-browser 0.13.1 與 casty。以下命令直接使用
 [鎖定版本的套件](scripts/npm-packages.md)，不會從 npm 安裝。
 
 預設情況下，Cookie 和 Web Storage 只存放在記憶體。若要在重開瀏覽器後
