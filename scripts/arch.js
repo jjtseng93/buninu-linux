@@ -16,8 +16,8 @@ export const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const pins = {
   x86_64: {
-    linuxVirtSha256: "4796727f28dee4a241856e3d644ed2be20cce9f99480eaeed43bd9a3ecb586de",
-    linuxLtsSha256: "610e2ca0b8c0173b0a29d8326219aaa890924edbc1879d25d4b1da007175039a",
+    linuxVirtSha256: "8101fae26b5d3e66a1975b09959fb578b6fccea2ef896d4adb757da70dd4b6b2",
+    linuxLtsSha256: "15f51f510da4f57268cdbe761470ec461530ce1cd8ee21fd77049bc1b1f9de06",
     muslSha256: "e142255d0fa397f14318996bc10378093dcc069dc3dd1b6818c8f28a789c21da",
     stubSha256: "8e64a5a3afee5f930e6e6716be726dc6d405530ac7f8fa5be6251dae68671ec9",
     libstdcppSha256: "14c987b556f5385a5db18376e788c75f37d85321b8dc1920d926ea7daac1d6f6",
@@ -32,8 +32,8 @@ const pins = {
     serialMajor: 4,
   },
   aarch64: {
-    linuxVirtSha256: "2bc6c42ceda399384dca5bc56338c35e49820da92b65d9731258a4baf8690a48",
-    linuxLtsSha256: "ac64f403e099756f642948c1fcc742147c965c8a062f738bc9da291f2446febe",
+    linuxVirtSha256: "c1289a55f19b9b5bb667ad6606c59d6640459fa4b3b1c3db0dba92ace040aee9",
+    linuxLtsSha256: "793c982043a5327980e46eebe992bc571f8ddefa7c06878a0dc7f5c6cbe4f1e9",
     muslSha256: "2e17864102278d9049c3a56f1bceed9e8cf287065617e579325123443daed8a5",
     stubSha256: "a1823d2d7082db555d528f82c1809f276c818aeb5b40f198f4565f104e055c38",
     libstdcppSha256: "2302e766d4e4926038ec166ecb85837ee884576115236ddb565e3a5fca4a11d7",
@@ -68,7 +68,7 @@ export const config = ({
   // The Alpine repository keeps only the newest build of a package, so a pin
   // stops downloading when Alpine bumps it; the hashes then fail loudly.
   const alpineBase = `${mirror}/v3.24/main/${arch}`;
-  const kernelVersion = "6.18.70";
+  const kernelVersion = "6.18.71";
   const kernelRelease = `${kernelVersion}-0-${flavor}`;
   const bunVersion = "1.5.0";
   const downloadsDir = join(rootDir, "downloads", arch);
